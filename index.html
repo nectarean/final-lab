@@ -1,0 +1,1002 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Lab Project</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+
+  <style>
+    :root {
+      --navy: #0D1B2A;
+      --navy-mid: #1A2E42;
+      --navy-light: #243B55;
+      --accent: #E8C547;
+      --accent-dim: #C9A82C;
+      --surface: #F7F5F0;
+      --text-main: #0D1B2A;
+      --text-muted: #5C6E7E;
+      --text-light: #94A3B3;
+      --white: #FFFFFF;
+      --radius: 12px;
+      --radius-sm: 6px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text-main);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── Typography ── */
+    .display-serif {
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+    .label-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    /* ── Nav ── */
+    .site-nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1rem 0;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+    .site-nav.scrolled {
+      background: rgba(13, 27, 42, 0.96);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { list-style: none; display: flex; gap: 2rem; }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0.45rem 1.1rem;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent); color: var(--navy); }
+
+    /* ── Hero ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(232,197,71,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,197,71,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,197,71,0.08) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(232,197,71,0.1);
+      border: 1px solid rgba(232,197,71,0.25);
+      border-radius: 50px;
+      padding: 0.35rem 0.9rem;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+    .hero-tag .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .hero-title {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: var(--white);
+      margin-bottom: 1.25rem;
+    }
+    .hero-title .italic-accent {
+      color: var(--accent);
+      font-style: italic;
+    }
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.6);
+      max-width: 500px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+    .hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .btn-primary-custom {
+      background: var(--accent);
+      color: var(--navy);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 0.7rem 1.8rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary-custom:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232,197,71,0.3);
+      color: var(--navy);
+    }
+    .btn-ghost-custom {
+      background: transparent;
+      color: rgba(255,255,255,0.75);
+      font-weight: 500;
+      font-size: 14px;
+      padding: 0.7rem 1.8rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-ghost-custom:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+    .hero-image-col { display: flex; justify-content: center; align-items: center; }
+    .hero-portrait {
+      width: 380px; height: 460px;
+      max-width: 100%;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      background: var(--navy-mid);
+      border: 1px solid rgba(255,255,255,0.07);
+    }
+    .portrait-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      gap: 1rem;
+      color: rgba(255,255,255,0.3);
+    }
+    .portrait-placeholder i { font-size: 4rem; }
+    .portrait-placeholder p { font-size: 13px; }
+    .portrait-accent {
+      position: absolute;
+      bottom: -2px; left: -2px; right: -2px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 0 0 20px 20px;
+    }
+    .hero-stat-row {
+      display: flex; gap: 2rem; margin-top: 3rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .hero-stat-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      color: var(--white);
+      line-height: 1;
+    }
+    .hero-stat-num span { color: var(--accent); }
+    .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 4px; }
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.3);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .scroll-arrow {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.3));
+      animation: scroll-drop 2s infinite;
+    }
+    @keyframes scroll-drop {
+      0% { transform: scaleY(0); transform-origin: top; }
+      50% { transform: scaleY(1); transform-origin: top; }
+      51% { transform: scaleY(1); transform-origin: bottom; }
+      100% { transform: scaleY(0); transform-origin: bottom; }
+    }
+
+    /* ── Section shared ── */
+    section { padding: 6rem 0; }
+    .section-intro { max-width: 560px; }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-top: 0.5rem;
+    }
+
+    /* ── About ── */
+    .about-section { background: var(--surface); }
+    .about-text p { color: var(--text-muted); margin-bottom: 1rem; font-size: 1.05rem; }
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 2rem;
+    }
+    .skill-chip {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--white);
+      border: 1px solid rgba(13,27,42,0.08);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.9rem;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-main);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .skill-chip:hover { border-color: var(--accent-dim); transform: translateY(-2px); }
+    .skill-chip i { color: var(--accent-dim); font-size: 1rem; }
+    .experience-timeline { border-left: 2px solid rgba(13,27,42,0.1); padding-left: 1.5rem; }
+    .timeline-item { position: relative; margin-bottom: 2rem; }
+    .timeline-dot {
+      position: absolute;
+      left: -2rem; top: 5px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--surface);
+      transform: translateX(-5px);
+    }
+    .timeline-role { font-weight: 600; font-size: 0.95rem; color: var(--text-main); }
+    .timeline-meta { font-size: 13px; color: var(--text-muted); margin: 2px 0 6px; }
+    .timeline-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+    /* ── Projects ── */
+    .projects-section { background: var(--white); }
+    .project-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(13,27,42,0.07);
+      background: var(--white);
+      transition: transform 0.3s, box-shadow 0.3s;
+      height: 100%;
+      display: flex; flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(13,27,42,0.1);
+    }
+    .project-thumb {
+      height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-thumb-overlay {
+      position: absolute; inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .project-card:hover .project-thumb-overlay { opacity: 1; }
+    .project-thumb-overlay a {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-main);
+      font-size: 1.1rem;
+      text-decoration: none;
+      margin: 0 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .project-thumb-overlay a:hover { background: var(--accent); color: var(--navy); }
+    .p-navy  { background: var(--navy); color: var(--white); }
+    .p-sage  { background: #2E4A3F; color: #AEDFD2; }
+    .p-rose  { background: #3D1F2E; color: #F0A8C5; }
+    .project-body { padding: 1.25rem; flex: 1; display: flex; flex-direction: column; }
+    .project-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 0.75rem; }
+    .project-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: rgba(13,27,42,0.06);
+      color: var(--text-muted);
+    }
+    .project-name { font-weight: 600; font-size: 1.05rem; margin-bottom: 0.4rem; }
+    .project-desc { font-size: 14px; color: var(--text-muted); line-height: 1.6; flex: 1; }
+    .project-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 1rem; padding-top: 1rem;
+      border-top: 1px solid rgba(13,27,42,0.06);
+    }
+    .project-links { display: flex; gap: 0.75rem; }
+    .project-link {
+      font-size: 12px; font-weight: 600;
+      color: var(--text-muted); text-decoration: none;
+      display: flex; align-items: center; gap: 4px;
+      transition: color 0.2s;
+    }
+    .project-link:hover { color: var(--text-main); }
+    .featured-badge {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(232,197,71,0.12);
+      color: var(--accent-dim);
+      padding: 3px 8px; border-radius: 4px;
+    }
+
+    /* ── Process ── */
+    .process-section { background: var(--navy); }
+    .process-section .section-title { color: var(--white); }
+    .process-section .label-eyebrow { color: var(--accent); }
+    .process-section .section-text { color: rgba(255,255,255,0.55); font-size: 1rem; margin-top: 0.75rem; max-width: 480px; }
+    .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3.5rem; }
+    .process-step {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .process-step:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(232,197,71,0.3);
+    }
+    .step-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.5rem;
+      color: rgba(232,197,71,0.15);
+      line-height: 1;
+      margin-bottom: 0.75rem;
+    }
+    .step-icon {
+      width: 40px; height: 40px;
+      background: rgba(232,197,71,0.1);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .step-title { font-weight: 600; color: var(--white); font-size: 0.95rem; margin-bottom: 0.4rem; }
+    .step-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.65; }
+
+    /* ── Tools ── */
+    .tools-section { background: var(--surface); }
+    .tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 12px; margin-top: 2.5rem; }
+    .tool-item {
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      background: var(--white);
+      border: 1px solid rgba(13,27,42,0.07);
+      border-radius: var(--radius);
+      padding: 1.25rem 0.5rem;
+      font-size: 12px; font-weight: 500;
+      color: var(--text-muted);
+      transition: border-color 0.2s, transform 0.2s;
+      text-align: center;
+    }
+    .tool-item:hover { border-color: var(--accent-dim); transform: translateY(-3px); }
+    .tool-icon {
+      font-size: 1.6rem;
+      width: 40px; height: 40px;
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ── Contact ── */
+    .contact-section { background: var(--white); }
+    .contact-card {
+      background: var(--navy);
+      border-radius: 20px;
+      padding: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact-card::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(232,197,71,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-card-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .contact-card-title .italic-accent { color: var(--accent); font-style: italic; }
+    .contact-card-desc { color: rgba(255,255,255,0.55); margin-bottom: 2rem; max-width: 460px; }
+    .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .contact-link-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 0.7rem 1.4rem;
+      border-radius: 50px;
+      font-size: 14px; font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .contact-link-btn:hover { transform: translateY(-2px); }
+    .btn-accent { background: var(--accent); color: var(--navy); }
+    .btn-accent:hover { box-shadow: 0 8px 24px rgba(232,197,71,0.35); color: var(--navy); }
+    .btn-outline-white {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.75);
+    }
+    .btn-outline-white:hover { border-color: rgba(255,255,255,0.5); color: var(--white); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 2rem 0;
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    }
+    footer .nav-logo { font-size: 1.1rem; }
+    footer p { font-size: 13px; color: rgba(255,255,255,0.3); margin: 0; }
+    .footer-social { display: flex; gap: 1rem; }
+    .footer-social a {
+      width: 34px; height: 34px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.45);
+      font-size: 14px;
+      transition: border-color 0.2s, color 0.2s;
+      text-decoration: none;
+    }
+    .footer-social a:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Wave dividers ── */
+    .wave-divider {
+      line-height: 0;
+      overflow: hidden;
+      display: block;
+    }
+    .wave-divider svg { display: block; width: 100%; }
+
+    /* ── Scroll animations ── */
+    [data-aos] {
+      opacity: 0;
+      transition-property: opacity, transform;
+      transition-duration: 700ms;
+      transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      pointer-events: none;
+    }
+    [data-aos].aos-animate {
+      opacity: 1;
+      transform: none !important;
+      pointer-events: auto;
+    }
+    [data-aos="fade-up"]    { transform: translateY(40px); }
+    [data-aos="fade-right"] { transform: translateX(-40px); }
+    [data-aos="fade-left"]  { transform: translateX(40px); }
+    [data-aos="zoom-in"]    { transform: scale(0.88); }
+
+    [data-aos-delay="100"] { transition-delay: 100ms; }
+    [data-aos-delay="200"] { transition-delay: 200ms; }
+    [data-aos-delay="300"] { transition-delay: 300ms; }
+    [data-aos-delay="400"] { transition-delay: 400ms; }
+    [data-aos-duration="800"] { transition-duration: 800ms; }
+
+    @media (prefers-reduced-motion: reduce) {
+      [data-aos] { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+
+    /* ── Hero entrance ── */
+    .hero-enter { animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .hero-enter-2 { animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+    .hero-enter-3 { animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both; }
+    .hero-enter-4 { animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both; }
+    .hero-enter-5 { animation: hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both; }
+    @keyframes hero-in {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ── Mobile ── */
+    @media (max-width: 991px) {
+      .hero-image-col { margin-top: 3rem; }
+      .hero-portrait { width: 280px; height: 340px; }
+      .contact-card { padding: 2.5rem 1.5rem; }
+    }
+    @media (max-width: 767px) {
+      .hero-stat-row { gap: 1.25rem; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Nav -->
+  <nav class="site-nav" id="siteNav">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between">
+        <a href="#" class="nav-logo">Bruhbib<span>.</span></a>
+        <ul class="nav-links mb-0">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#tools">Tools</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Say hello</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-glow"></div>
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7 hero-content">
+          <div class="hero-tag hero-enter">
+            <span class="dot"></span>
+            High school student · open to opportunities
+          </div>
+          <h1 class="hero-title display-serif hero-enter-2">
+            Designing<br>
+            <span class="italic-accent">experiences</span><br>
+            people love
+          </h1>
+          <p class="hero-subtitle hero-enter-3">
+            Yo let me go to Australia pls, I wanna study there and meet new people and have fun and do design stuff and make cool projects and maybe get a job there in the future. I promise I'll be a good boy.
+          </p>
+          <div class="hero-cta-group hero-enter-4">
+            <a href="#projects" class="btn-primary-custom">
+              View my work <i class="bi bi-arrow-right"></i>
+            </a>
+            <a href="#contact" class="btn-ghost-custom">
+              Get in touch
+            </a>
+          </div>
+          <div class="hero-stat-row hero-enter-5">
+            <div>
+              <div class="hero-stat-num">6<span>+</span></div>
+              <div class="hero-stat-label">Personal projects</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">1<span>+</span></div>
+              <div class="hero-stat-label">Year learning design</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">2027</div>
+              <div class="hero-stat-label">Graduating class</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 hero-image-col hero-enter-3">
+          <div class="hero-portrait">
+            <img src="530d203e6fe4453fa3ee2bd64fc8fd10~tplv-jj85edgx6n-image-origin.jpeg" alt="Alex Reyes" style="width:100%; height:100%; object-fit:cover; display:block;" />
+            </div>
+            <div class="portrait-accent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- Wave: Hero → About -->
+  <div class="wave-divider" style="background: var(--navy); margin-bottom:-2px;">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#F7F5F0"/>
+    </svg>
+  </div>
+
+  <!-- About -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5">
+          <div class="section-intro" data-aos="fade-up">
+            <span class="label-eyebrow">About me</span>
+            <h2 class="section-title display-serif mt-2">Curious by design,<br> precise in code</h2>
+          </div>
+          <div class="about-text mt-4" data-aos="fade-up" data-aos-delay="100">
+            <p>
+              Sometimes I stay up and think.. I wonder what Habib Muhammad bin Suparman is doing. 🤔🤔
+            </p>
+            <p>
+              Ion even like doing ts shi yo.
+            </p>
+          </div>
+          <div class="skills-grid" data-aos="fade-up" data-aos-delay="200">
+            <div class="skill-chip"><i class="bi bi-vector-pen"></i> Figma</div>
+            <div class="skill-chip"><i class="bi bi-grid-1x2"></i> HTML/CSS</div>
+            <div class="skill-chip"><i class="bi bi-braces"></i> JavaScript</div>
+            <div class="skill-chip"><i class="bi bi-phone"></i> Canva</div>
+            <div class="skill-chip"><i class="bi bi-palette"></i> Design systems</div>
+            <div class="skill-chip"><i class="bi bi-person-check"></i> Usability testing</div>
+            <div class="skill-chip"><i class="bi bi-universal-access"></i> Accessibility</div>
+            <div class="skill-chip"><i class="bi bi-layers"></i> Prototyping</div>
+          </div>
+        </div>
+        <div class="col-lg-6 offset-lg-1">
+          <span class="label-eyebrow" data-aos="fade-right">Experience</span>
+          <div class="experience-timeline mt-4">
+            <div class="timeline-item" data-aos="fade-right" data-aos-delay="100">
+              <div class="timeline-dot"></div>
+              <div class="timeline-role">UI/UX Design Intern</div>
+              <div class="timeline-meta">Startuphaus Agency · Jun 2024 – Present</div>
+              <div class="timeline-desc">Contributed to design systems and user research for 3 client apps. Ran usability sessions and translated findings into interface improvements.</div>
+            </div>
+            <div class="timeline-item" data-aos="fade-right" data-aos-delay="200">
+              <div class="timeline-dot"></div>
+              <div class="timeline-role">Freelance Web Designer</div>
+              <div class="timeline-meta">Self-employed · 2023 – Present</div>
+              <div class="timeline-desc">Designed and developed responsive websites for local businesses and nonprofits, from wireframe to launch.</div>
+            </div>
+            <div class="timeline-item" data-aos="fade-right" data-aos-delay="300">
+              <div class="timeline-dot"></div>
+              <div class="timeline-role">BS in Human-Computer Interaction</div>
+              <div class="timeline-meta">Airlangga University · 2022 – 2026</div>
+              <div class="timeline-desc">Core coursework in interaction design, typography, accessibility, and front-end engineering. Dean's list 2023–2024.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave: About → Projects -->
+  <div class="wave-divider" style="background: var(--surface); margin-bottom:-2px;">
+    <svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,35 C480,70 960,0 1440,35 L1440,70 L0,70 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+
+  <!-- Projects -->
+  <section class="projects-section" id="projects">
+    <div class="container">
+      <div class="section-intro" data-aos="fade-up">
+        <span class="label-eyebrow">Selected work</span>
+        <h2 class="section-title display-serif mt-2">Projects I'm<br>proud of</h2>
+      </div>
+      <div class="row g-4 mt-3">
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+          <div class="project-card">
+            <div class="project-thumb p-navy">
+                <img src="HomePage.png".png" alt="Study Buddy App preview" style="width:100%; height:100%; object-fit:cover; position:absolute; inset:0; opacity:0.85;" onerror="this.style.display='none'" />
+              <i class="bi bi-bag-heart"></i>
+              <div class="project-thumb-overlay">
+                <a href="#" aria-label="View case study"><i class="bi bi-eye"></i></a>
+                <a href="#" aria-label="View prototype"><i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">UX Research</span>
+                <span class="project-tag">Mobile</span>
+              </div>
+              <div class="project-footer" style="border-top:none; padding-top:0; margin-top:0; margin-bottom:0.5rem;">
+                <span class="featured-badge">Featured</span>
+              </div>
+              <div class="project-name">Dopamine</div>
+              <p class="project-desc">
+                Expertise ku ji kdong
+            
+              </p>
+              <div class="project-footer">
+                <div class="project-links">
+                  <a href="#" class="project-link"><i class="bi bi-file-earmark-text"></i> Case study</a>
+                  <a href="#" class="project-link"><i class="bi bi-box-arrow-up-right"></i> Prototype</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+          <div class="project-card">
+            <div class="project-thumb p-sage">
+                <img src="download.jpg".png" alt="Study Buddy App preview" style="width:100%; height:100%; object-fit:cover; position:absolute; inset:0; opacity:0.85;" onerror="this.style.display='none'" />
+              <i class="bi bi-tree"></i>
+              <div class="project-thumb-overlay">
+                <a href="#" aria-label="View case study"><i class="bi bi-eye"></i></a>
+                <a href="#" aria-label="View live site"><i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">Web design</span>
+                <span class="project-tag">Dev</span>
+              </div>
+              <div class="project-name">Greenlane NGO</div>
+              <p class="project-desc">
+                Full website redesign and development for an environmental nonprofit.
+                Accessibility-first, WCAG AA compliant, built with React and Bootstrap.
+              </p>
+              <div class="project-footer">
+                <div class="project-links">
+                  <a href="#" class="project-link"><i class="bi bi-file-earmark-text"></i> Case study</a>
+                  <a href="#" class="project-link"><i class="bi bi-github"></i> Code</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="300">
+          <div class="project-card">
+            <div class="project-thumb p-rose">
+                <img src="ca1bfbe417a7cf5b657e90ddabf2935a.jpg".png" alt="Study Buddy App preview" style="width:100%; height:100%; object-fit:cover; position:absolute; inset:0; opacity:0.85;" onerror="this.style.display='none'" />
+              <i class="bi bi-calendar-heart"></i>
+              <div class="project-thumb-overlay">
+                <a href="#" aria-label="View case study"><i class="bi bi-eye"></i></a>
+                <a href="#" aria-label="View prototype"><i class="bi bi-arrow-up-right"></i></a>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-tags">
+                <span class="project-tag">UX/UI</span>
+                <span class="project-tag">Health</span>
+              </div>
+              <div class="project-name">Wellday</div>
+              <p class="project-desc">
+                Mental wellness check-in app designed for university students. Explored
+                emotion-sensitive interaction patterns and minimal friction onboarding.
+              </p>
+              <div class="project-footer">
+                <div class="project-links">
+                  <a href="#" class="project-link"><i class="bi bi-file-earmark-text"></i> Case study</a>
+                  <a href="#" class="project-link"><i class="bi bi-box-arrow-up-right"></i> Prototype</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave: Projects → Process -->
+  <div class="wave-divider" style="background: var(--white); margin-bottom:-2px;">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,0 C360,80 1080,0 1440,60 L1440,80 L0,80 Z" fill="var(--navy)"/>
+    </svg>
+  </div>
+
+  <!-- Process -->
+  <section class="process-section" id="process">
+    <div class="container">
+      <div data-aos="fade-up">
+        <span class="label-eyebrow">How I work</span>
+        <h2 class="section-title display-serif text-white mt-2">Design is a loop,<br>not a line</h2>
+        <p class="process-section section-text">
+          Every project moves through research, definition, ideation, and testing — then back
+          again. I document decisions and share work early, so surprises come with time to fix them.
+        </p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step" data-aos="zoom-in" data-aos-delay="100">
+          <div class="step-number">01</div>
+          <div class="step-icon"><i class="bi bi-search"></i></div>
+          <div class="step-title">Discover</div>
+          <div class="step-desc">Interviews, competitive audits, and heuristic reviews to understand the real problem before proposing solutions.</div>
+        </div>
+        <div class="process-step" data-aos="zoom-in" data-aos-delay="200">
+          <div class="step-number">02</div>
+          <div class="step-icon"><i class="bi bi-diagram-3"></i></div>
+          <div class="step-title">Define</div>
+          <div class="step-desc">Personas, jobs-to-be-done, and information architecture to give the work a clear frame.</div>
+        </div>
+        <div class="process-step" data-aos="zoom-in" data-aos-delay="300">
+          <div class="step-number">03</div>
+          <div class="step-icon"><i class="bi bi-pencil-square"></i></div>
+          <div class="step-title">Design</div>
+          <div class="step-desc">Sketches to high-fidelity in Figma. Component-based thinking that scales into a design system.</div>
+        </div>
+        <div class="process-step" data-aos="zoom-in" data-aos-delay="400">
+          <div class="step-number">04</div>
+          <div class="step-icon"><i class="bi bi-code-slash"></i></div>
+          <div class="step-title">Build</div>
+          <div class="step-desc">Pixel-faithful implementation in HTML/CSS/JS or React — responsive, accessible, and well-documented.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wave: Process → Tools -->
+  <div class="wave-divider" style="background: var(--navy); margin-bottom:-2px;">
+    <svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,70 C480,0 960,70 1440,20 L1440,70 L0,70 Z" fill="var(--surface)"/>
+    </svg>
+  </div>
+
+  <!-- Tools -->
+  <section class="tools-section" id="tools">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-4" data-aos="fade-right">
+          <span class="label-eyebrow">Toolkit</span>
+          <h2 class="section-title display-serif mt-2">Tools I reach<br>for daily</h2>
+          <p class="mt-3" style="color: var(--text-muted); font-size: 0.95rem;">
+            A mix of design and dev tools that let me move fast from idea to polished interface without losing quality.
+          </p>
+        </div>
+        <div class="col-lg-8">
+          <div class="tools-grid" data-aos="fade-left" data-aos-delay="100">
+            <div class="tool-item">
+              <div class="tool-icon">🎨</div>
+              Figma
+            </div>
+            <div class="tool-item">
+              <div class="tool-icon">📐</div>
+              FigJam
+            </div>
+            <div class="tool-item">
+              <div class="tool-icon">⚡</div>
+              VS Code
+            </div>
+            <div class="tool-item">
+              <div class="tool-icon">⚛️</div>
+              React
+            </div>
+            <div class="tool-item">
+              <div class="tool-icon">🅱️</div>
+              Bootstrap
+            </div>
+            <div class="tool-item">
+              <div class="tool-icon">🌊</div>
+              Tailwind
+            </div>
+            <div class="tool-item">
+              <div class="tool-icon">🐙</div>
+              GitHub
+            </div>
+            <div class="tool-item">
+              <div class="tool-icon">🔬</div>
+              Maze
+            </div>
+            <div class="tool-item">
+              <div class="tool-icon">📊</div>
+              Notion
+            </div>
+            <div class="tool-item">
+              <div class="tool-icon">🎯</div>
+              Hotjar
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-card" data-aos="fade-up" data-aos-duration="800">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <span class="label-eyebrow">Get in touch</span>
+            <h2 class="contact-card-title mt-2">
+              Let's build something<br><span class="italic-accent">worth remembering</span>
+            </h2>
+            <p class="contact-card-desc">
+              Open to internships, graduate opportunities, freelance projects, and
+              collaborations. If you have something interesting — I'd love to hear about it.
+            </p>
+            <div class="contact-links">
+              <a href="jembutbasahsukram@gmail.com" class="contact-link-btn btn-accent">
+                <i class="bi bi-envelope"></i> Send an email
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener" class="contact-link-btn btn-outline-white">
+                <i class="bi bi-linkedin"></i> LinkedIn
+              </a>
+              <a href="https://github.com" target="_blank" rel="noopener" class="contact-link-btn btn-outline-white">
+                <i class="bi bi-github"></i> GitHub
+              </a>
+            </div>
+          </div>
+          <div class="col-lg-5 text-center d-none d-lg-block">
+            <div style="font-size: 7rem; opacity: 0.08; font-family: 'DM Serif Display', serif; color: #fff; line-height: 1; user-select: none;">
+              👋
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <a href="#" class="nav-logo">Phub<span>.</span></a>
+        <p>© 2025 Pornelius Hubert · Built with care</p>
+        <div class="footer-social">
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="#" aria-label="Dribbble"><i class="bi bi-dribbble"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Sticky nav
+    const nav = document.getElementById('siteNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // Scroll animations
+    const animEls = document.querySelectorAll('[data-aos]');
+    const aosObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('aos-animate');
+          aosObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+    animEls.forEach(el => aosObserver.observe(el));
+  </script>
+</body>
+</html>
